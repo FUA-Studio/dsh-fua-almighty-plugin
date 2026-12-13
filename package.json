@@ -1,0 +1,40 @@
+{
+  "name": "dsh-fua-almighty-plugin",
+  "version": "0.2.0",
+  "description": "FUA: cut long-task tool-output tokens by ~93%, keep cross-session project memory, and require evidence before saying done. One-row additive DSH plugin with a ¥0.2 budget guard.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "context-window",
+    "token-optimization",
+    "memory",
+    "anti-hallucination",
+    "budget"
+  ],
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.1.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "benchmark": "node test/benchmark.mjs"
+  }
+}

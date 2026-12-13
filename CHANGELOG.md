@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2.0 — 2026-12-13
+
+- Launch release: bilingual-grade README, banner, CI, GitHub release packaging.
+- Add `maxSpillFiles` (default 200) so compacted full outputs cannot grow disk usage without bound.
+- Add regression test for spill retention.
+- Package description/keywords updated for discovery; version bumped for the public release.
+
+## 0.1.1 — 2026-12-13
+
+- Resolve relative `memoryDir` from `session.header.cwd` instead of the DSH server process cwd.
+- Reset per-session caches when the workspace changes, preventing memory/cost leakage across projects.
+- Add cross-workspace regression test.
+
+## 0.1.0 — 2026-12-13
+
+- Initial release: tool-output compaction with spill files, identical-output dedupe, project memory, checkpoints, evidence-gated `verify`, CNY budget guard, optional hard stop and read-before-edit.

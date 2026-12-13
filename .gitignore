@@ -1,0 +1,7 @@
+.dsh-fua/
+.tmp-test-*/
+.tmp-bench/
+.tmp-install/
+.npm-cache/
+node_modules/
+*.tgz

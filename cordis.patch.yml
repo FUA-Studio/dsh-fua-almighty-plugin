@@ -1,0 +1,5 @@
+# FUA bundle layer: adds exactly one plugin row and overrides nothing.
+# Later layers still win, so profiles and other plugins stay compatible.
+- insert:
+    - id: fua-almighty
+      name: dsh-fua-almighty-plugin
