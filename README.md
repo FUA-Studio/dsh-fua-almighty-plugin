@@ -1,7 +1,9 @@
-# dsh-fua-almighty-plugin
+# DSH Almighty Plugin
+
+> FUA Studio 出品 · 包名 `dsh-fua-almighty-plugin`
 
 <div align="center">
-  <img src="assets/banner.svg" alt="FUA — 给 DSH 长任务装一个省钱大脑" width="100%" />
+  <img src="assets/banner.svg" alt="DSH Almighty Plugin — 给 DSH 长任务装一个省钱大脑" width="100%" />
 
   <p>
     <a href="https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases"><img alt="release" src="https://img.shields.io/github/v/release/FUA-Studio/dsh-fua-almighty-plugin?style=flat-square&color=35e0ff" /></a>
@@ -26,9 +28,9 @@
 2. **上个会话的约束和进度**全部忘光，重新梳理项目；
 3. 模型说「做完了」，但**没有证据**，返工才发现没做对。
 
-FUA 只做三件事：把长输出压到该有的长度；把项目事实记在本地；让「完成」必须带证据。
+DSH Almighty Plugin 只做三件事：把长输出压到该有的长度；把项目事实记在本地；让「完成」必须带证据。
 
-| 裸 DSH 长任务 | 装上 FUA |
+| 裸 DSH 长任务 | 装上 DSH Almighty |
 |---|---|
 | 90 KB 构建日志整段进上下文 | 头部 + 尾部 + 中段报错，完整日志落盘可回读 |
 | 每个新会话重新认识项目 | 项目级记忆 + 检查点，跨会话接上进度 |
@@ -144,13 +146,13 @@ fua remember / checkpoint / verify
 
 ## 为什么可以放心装
 
-| 风险 | FUA 的做法 |
+| 风险 | DSH Almighty 的做法 |
 |---|---|
 | 覆盖别的插件配置 | bundle patch **只有一条 `insert`**，没有 `override` |
 | 与 DSH 版本绑死 | 运行时 **0 个 `@deepseek-ai/*` import**，只用 Node 内置模块 |
 | 某个钩子报错搞崩工具 | 所有 hook 全包 `try/catch`，失败就放行原结果 |
 | 与别的 post-execute 插件打架 | 先 `await next()`，只在文本块上追加/替换，保留其余字段与块 |
-| 与原生 compaction 冲突 | 互补：原生管对话摘要，FUA 管工具结果 + 项目记忆 + 证据 |
+| 与原生 compaction 冲突 | 互补：原生管对话摘要，DSH Almighty 管工具结果 + 项目记忆 + 证据 |
 | 记忆串项目 | 相对 `memoryDir` 从 `session.header.cwd` 解析；切工作区自动重建存储 |
 | 磁盘被 spill 撑爆 | `maxSpillFiles` 默认 200，超出按时间清理最旧文件 |
 | 压缩后关键信息丢了 | 摘要明确写省略量；完整原文永远在 spill 文件里 |
@@ -220,7 +222,7 @@ fua remember / checkpoint / verify
 
 ## 常见问题
 
-**会替代原生 compaction 吗？** 不会。原生 compaction 负责对话历史摘要；FUA 负责工具结果、项目记忆和完成证据，两者可以同时开。
+**会替代原生 compaction 吗？** 不会。原生 compaction 负责对话历史摘要；DSH Almighty 负责工具结果、项目记忆和完成证据，两者可以同时开。
 
 **压缩会不会丢关键报错？** 中段的 error / warning / failed / exception 行会被单独挑出来保留；完整原文在 spill 文件里，摘要会给出路径。
 
@@ -241,7 +243,7 @@ Node.js 18+。插件本身零第三方依赖。
 
 ## English
 
-FUA is an additive DeepSeek Harness plugin for long coding tasks. It compacts oversized tool outputs (head + tail + error lines, full text spilled to disk), dedupes identical results, keeps cross-session project memory with sources, requires evidence for a `pass` verification, and tracks a CNY budget (default ¥5.00, alert at the cap). One insert row, zero runtime dependencies, all hooks failure-contained.
+DSH Almighty Plugin is an additive DeepSeek Harness plugin for long coding tasks, by FUA Studio. It compacts oversized tool outputs (head + tail + error lines, full text spilled to disk), dedupes identical results, keeps cross-session project memory with sources, requires evidence for a `pass` verification, and tracks a CNY budget (default ¥5.00, alert at the cap). One insert row, zero runtime dependencies, all hooks failure-contained.
 
 ```bash
 dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.1/dsh-fua-almighty-plugin-0.2.1.tgz
