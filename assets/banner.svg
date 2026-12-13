@@ -34,7 +34,7 @@
   <text x="184" y="130" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#8fa6cc" letter-spacing="4">DEEPSEEK HARNESS · LONG TASK GOVERNOR</text>
 
   <text x="74" y="242" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="64" font-weight="800" fill="#f4f8ff">长任务不烧钱 · 不忘事 · 不瞎编</text>
-  <text x="76" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#9db0d4">超长输出自动压缩 · 跨会话项目记忆 · 完成声明必须带证据 · 默认 ¥0.20 预算阀</text>
+  <text x="76" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#9db0d4">超长输出自动压缩 · 跨会话项目记忆 · 完成声明必须带证据 · 默认 ¥5.00 预算上限</text>
 
   <g font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
     <g transform="translate(76 346)">
@@ -45,7 +45,7 @@
     <g transform="translate(328 346)">
       <rect width="232" height="72" rx="18" fill="#0c1428" stroke="#24446b"/>
       <text x="22" y="32" font-size="15" fill="#7f96bd">默认预算阀</text>
-      <text x="22" y="59" font-size="28" font-weight="800" fill="#ffb547">¥0.20</text>
+      <text x="22" y="59" font-size="28" font-weight="800" fill="#ffb547">¥5.00</text>
     </g>
     <g transform="translate(580 346)">
       <rect width="232" height="72" rx="18" fill="#0c1428" stroke="#24446b"/>

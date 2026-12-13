@@ -49,7 +49,7 @@ const exec = (callId, name, args) => ({ callId, name, arguments: args ?? {}, age
 // status on empty store
 let out = await tool.execute({ action: 'status' }, exec('c0', 'fua'))
 assert.match(out.text, /FUA status/)
-assert.match(out.text, /budget: ¥0\.0000 \/ ¥0\.2000/)
+assert.match(out.text, /budget: ¥0\.0000 \/ ¥5\.0000/)
 
 // remember requires a value
 await assert.rejects(() => tool.execute({ action: 'remember' }, exec('c1', 'fua')), /value is required/)
@@ -141,14 +141,14 @@ assert.equal(blocked.feedback, 'other plugin says no')
 const exempt = await post(exec('c14', 'fua'), { isError: false, content: [{ type: 'text', text: big }] }, next)
 assert.equal(exempt.content[0].text, big)
 
-// budget tracking: 1M uncached input tokens at ¥2/M
+// budget tracking: 3M uncached input tokens at ¥2/M + 100k output at ¥3/M
 const sessionHook = A.hooks.get('session/event')
-sessionHook({ id: 's1' }, { type: 'assistant/message', data: { usage: { inputTokens: 1_000_000, outputTokens: 100_000 } } })
+sessionHook({ id: 's1' }, { type: 'assistant/message', data: { usage: { inputTokens: 3_000_000, outputTokens: 100_000 } } })
 const budgetText = A.contexts.find(c => c.name === 'FUA_BUDGET').text({ agent: { session: { id: 's1' } } })
 assert.match(budgetText, /FUA budget exhausted/)
 const statusAfter = await tool.execute({ action: 'status' }, exec('c15', 'fua'))
-assert.match(statusAfter.text, /\/ ¥0\.2000/)
-assert.match(statusAfter.text, /\(1150\.0%\)/)
+assert.match(statusAfter.text, /\/ ¥5\.0000/)
+assert.match(statusAfter.text, /\(126\.0%\)/)
 
 // hard stop denials
 const B = makeCtx()

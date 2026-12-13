@@ -1,7 +1,7 @@
 {
   "name": "dsh-fua-almighty-plugin",
-  "version": "0.2.0",
-  "description": "FUA: cut long-task tool-output tokens by ~93%, keep cross-session project memory, and require evidence before saying done. One-row additive DSH plugin with a ¥0.2 budget guard.",
+  "version": "0.2.1",
+  "description": "FUA: cut long-task tool-output tokens by ~93%, keep cross-session project memory, and require evidence before saying done. One-row additive DSH plugin with a ¥5 budget guard.",
   "type": "module",
   "main": "index.js",
   "exports": {

@@ -33,7 +33,7 @@ FUA 只做三件事：把长输出压到该有的长度；把项目事实记在�
 | 90 KB 构建日志整段进上下文 | 头部 + 尾部 + 中段报错，完整日志落盘可回读 |
 | 每个新会话重新认识项目 | 项目级记忆 + 检查点，跨会话接上进度 |
 | 「已修复」只凭模型口述 | `verify` 没有证据不允许 pass |
-| 花多少钱心里没数 | 按真实 token 估算人民币，默认 **¥0.20** 预算阀 |
+| 花多少钱心里没数 | 按真实 token 估算人民币，默认 **¥5.00** 预算上限 |
 | 插件冲突、配置被覆盖 | **只新增一行**，零运行时依赖，不改任何核心服务 |
 
 > **一句话**：它不是又一个「上下文压缩器」，而是长任务的**账本 + 记忆 + 验收员**。
@@ -43,13 +43,13 @@ FUA 只做三件事：把长输出压到该有的长度；把项目事实记在�
 DSH **没有官方中心商店**；插件通过 bundle/tarball 安装，靠 GitHub Topic `dsh-plugin` 和社区发现索引被检索。直接装 Release 包：
 
 ```bash
-dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.0/dsh-fua-almighty-plugin-0.2.0.tgz
+dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.1/dsh-fua-almighty-plugin-0.2.1.tgz
 ```
 
 装到指定 profile：
 
 ```bash
-dsh plugin --profile web add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.0/dsh-fua-almighty-plugin-0.2.0.tgz
+dsh plugin --profile web add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.1/dsh-fua-almighty-plugin-0.2.1.tgz
 ```
 
 从源码目录安装：
@@ -131,7 +131,7 @@ npm run benchmark
 
 assistant/message.usage
   └─ 累计 input / cacheRead / cacheWrite / output
-       └─ 换算人民币 → 70% 提醒 → 可选硬停
+       └─ 换算人民币 → 预算线提醒 → 可选硬停
 
 fua remember / checkpoint / verify
   └─ 项目级 JSONL，跨会话
@@ -165,7 +165,7 @@ fua remember / checkpoint / verify
 - id: fua-almighty
   name: dsh-fua-almighty-plugin
   config:
-    budgetCny: 0.2
+    budgetCny: 5
     hardStop: false
     requireReadBeforeEdit: true
     maxToolResultChars: 4000
@@ -183,8 +183,8 @@ fua remember / checkpoint / verify
 | `excludeTools` | `['fua','todo_write']` | 永不压缩的工具 |
 | `dedupeWindow` | 12 | 最近多少次结果内做同内容去重，`0` 关闭 |
 | `maxSpillFiles` | 200 | spill 文件上限，`0` 不清理 |
-| `budgetCny` | 0.2 | 单会话预算（人民币） |
-| `budgetWarnRatio` | 0.7 | 超过预算比例后写入提示 |
+| `budgetCny` | 5 | 单会话预算（人民币） |
+| `budgetWarnRatio` | 1.0 | 到达此预算比例即提示（1.0 = 预算线） |
 | `hardStop` | false | 超预算后拒绝非只读工具 |
 | `requireReadBeforeEdit` | false | 没读过已存在文件就拒绝 edit/write |
 | `maxMemoryEntries` | 2000 | 记忆行数上限 |
@@ -192,7 +192,7 @@ fua remember / checkpoint / verify
 
 默认 `toolLimits`：`read` / `ops_read_files` / `ops_inspect_local_file`: 8000，`run_code`: 6000，`ops_bash`: 4500，`web_fetch`: 6000，`web_search` / `grep` / `ops_grep`: 4000。
 
-**关于 ¥0.20**：这是默认**预算阀值**，不是「任何项目都只花两毛」的魔法承诺。价格按你配置的 token 单价计算；70% 提醒，`hardStop: true` 时超预算自动拒绝非只读工具。大型全栈任务可把 `budgetCny` 调到你能接受的数。
+**关于 ¥5.00**：这是默认**预算上限**和**告警线**，不是「任何项目都只花五块」的魔法承诺。价格按你配置的 token 单价计算；到达 ¥5.00 即提示，`hardStop: true` 时超预算自动拒绝非只读工具。大型全栈任务可把 `budgetCny` 调到你能接受的数。
 
 ## 工具：`fua`
 
@@ -241,10 +241,10 @@ Node.js 18+。插件本身零第三方依赖。
 
 ## English
 
-FUA is an additive DeepSeek Harness plugin for long coding tasks. It compacts oversized tool outputs (head + tail + error lines, full text spilled to disk), dedupes identical results, keeps cross-session project memory with sources, requires evidence for a `pass` verification, and tracks a CNY budget (default ¥0.20). One insert row, zero runtime dependencies, all hooks failure-contained.
+FUA is an additive DeepSeek Harness plugin for long coding tasks. It compacts oversized tool outputs (head + tail + error lines, full text spilled to disk), dedupes identical results, keeps cross-session project memory with sources, requires evidence for a `pass` verification, and tracks a CNY budget (default ¥5.00, alert at the cap). One insert row, zero runtime dependencies, all hooks failure-contained.
 
 ```bash
-dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.0/dsh-fua-almighty-plugin-0.2.0.tgz
+dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.1/dsh-fua-almighty-plugin-0.2.1.tgz
 ```
 
 ## License

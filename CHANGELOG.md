@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-13
+
+- Raise the default session budget from ¥0.20 to ¥5.00.
+- Move the default warning line to the cap (`budgetWarnRatio: 1.0`), so the alert fires at ¥5.00.
+- Refresh README, cover, release notes, and the Xiaohongshu video for the new defaults.
+
 ## 0.2.0 — 2026-12-13
 
 - Launch release: bilingual-grade README, banner, CI, GitHub release packaging.

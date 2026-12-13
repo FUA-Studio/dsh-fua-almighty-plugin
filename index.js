@@ -63,7 +63,7 @@ const DEFAULTS = {
   /** Default recall size. */
   recallLimit: 8,
   /** Session budget in CNY. */
-  budgetCny: 0.2,
+  budgetCny: 5,
   /** Price per million uncached input tokens (CNY). */
   inputCnyPerM: 2,
   /** Price per million cache-read input tokens (CNY). */
@@ -72,8 +72,8 @@ const DEFAULTS = {
   cacheWriteCnyPerM: 2,
   /** Price per million output tokens (CNY). */
   outputCnyPerM: 3,
-  /** Show a budget warning above this fraction of the budget. */
-  budgetWarnRatio: 0.7,
+  /** Show a budget warning above this fraction of the budget (1.0 = at the cap). */
+  budgetWarnRatio: 1.0,
   /** Deny non-read tools after the budget is exhausted. Off by default. */
   hardStop: false,
   /** Tools still allowed when hardStop is active. */
