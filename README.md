@@ -8,6 +8,7 @@
   <p>
     <a href="https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases"><img alt="release" src="https://img.shields.io/github/v/release/FUA-Studio/dsh-fua-almighty-plugin?style=flat-square&color=35e0ff" /></a>
     <a href="https://github.com/FUA-Studio/dsh-fua-almighty-plugin/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/FUA-Studio/dsh-fua-almighty-plugin/ci.yml?branch=main&style=flat-square" /></a>
+    <a href="https://awesome-dsh-plugin.com/p/FUA-Studio/dsh-fua-almighty-plugin/"><img alt="listed in awesome-dsh-plugin" src="https://img.shields.io/badge/listed%20in-awesome-dsh-plugin-2ea44f?style=flat-square" /></a>
     <img alt="dsh" src="https://img.shields.io/badge/DSH-%3E%3D0.1.0-7c5cff?style=flat-square" />
     <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-22c55e?style=flat-square" />
     <img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" />
@@ -44,7 +45,7 @@ DSH Almighty Plugin 只做三件事：把长输出压到该有的长度；把项
 
 ## 30 秒安装
 
-DSH **没有官方中心商店**；插件通过 bundle/tarball 安装，靠 GitHub Topic `dsh-plugin` 和社区发现索引被检索。直接装 Release 包：
+DSH **没有官方中心商店**；插件通过 bundle/tarball 安装，靠社区目录 [awesome-dsh-plugin](https://awesome-dsh-plugin.com)（本插件已收录）与 GitHub Topic `dsh-plugin` 被检索。直接装 Release 包：
 
 ```bash
 dsh plugin add https://github.com/FUA-Studio/dsh-fua-almighty-plugin/releases/download/v0.2.1/dsh-fua-almighty-plugin-0.2.1.tgz
